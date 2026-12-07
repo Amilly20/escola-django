@@ -10,7 +10,7 @@
         {% if aluno %}
             <div style="background: #d4edda; color: #155724; padding: 10px; border-radius: 5px; margin-bottom: 15px;">
                 <strong>Aluno cadastrado com sucesso!</strong><br>
-                Nome: {{ aluno.nome }} | Matrícula: {{ aluno.matricula }} | CPF: {{ aluno.cpf }}
+                Nome: {{ aluno.nome }} | Matrícula: {{ aluno.matricula }} | CPF: {{ aluno.cpf }} | CNH: {{ aluno.cnh }} | RG: {{ aluno.rg }}
             </div>
         {% endif %}
         <form method="POST">
@@ -22,6 +22,8 @@
         <input type="text" name="endereco" placeholder="Endereço do aluno" required><br><br>
         <input type="text" name="matricula" placeholder="Matrícula do aluno" required><br><br>
         <input type="text" name="cpf" placeholder="CPF do aluno" required><br><br>
+        <input type="text" name="cnh" placeholder="CNH do aluno"><br><br>
+        <input type="text" name="rg" placeholder="RG do aluno"><br><br>
         <button type="submit">Cadastrar</button>
         </form>
     <br>

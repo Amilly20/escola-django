@@ -24,6 +24,8 @@ class CadastroAlunoTests(TestCase):
                 'endereco': 'Rua das Flores',
                 'matricula': 'A123',
                 'cpf': '12345678901',
+                'cnh': '12345678900',
+                'rg': '123456789',
             },
         )
 
@@ -51,3 +53,39 @@ class CadastroAlunoTests(TestCase):
             self.assertEqual(response.status_code, 200)
             for registration_route in registration_routes:
                 self.assertContains(response, reverse(registration_route))
+
+    def test_pesquisa_atualizacao_e_exclusao_de_aluno(self):
+        aluno = Aluno.objects.create(
+            nome='Ana Silva',
+            idade=16,
+            email='ana@example.com',
+            telefone='11999999999',
+            endereco='Rua das Flores',
+            matricula='A123',
+            cpf='12345678901',
+        )
+
+        response = self.client.get(reverse('pesquisar_alunos'), {'q': 'Ana'})
+        self.assertContains(response, 'Ana Silva')
+
+        response = self.client.post(
+            reverse('atualizar_alunos', args=[aluno.id]),
+            {
+                'nome': 'Ana Souza',
+                'idade': 17,
+                'email': 'ana.souza@example.com',
+                'telefone': '11888888888',
+                'endereco': 'Rua Nova',
+                'matricula': 'A124',
+                'cpf': '10987654321',
+                'cnh': '00987654321',
+                'rg': '987654321',
+            },
+        )
+        self.assertRedirects(response, reverse('pesquisar_alunos'))
+        aluno.refresh_from_db()
+        self.assertEqual(aluno.nome, 'Ana Souza')
+
+        response = self.client.post(reverse('excluir_alunos', args=[aluno.id]))
+        self.assertRedirects(response, reverse('pesquisar_alunos'))
+        self.assertFalse(Aluno.objects.filter(id=aluno.id).exists())

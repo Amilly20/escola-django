@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Início</title>
+</head>
+<body>
+    {% include 'alunos/navegacao.html' %}
+    <main>
+        <h1>Escola</h1>
+        <p>Escolha uma área para continuar.</p>
+
+        <section>
+            <h2>Alunos</h2>
+            <a href="{% url 'listar_alunos' %}">Ver alunos</a>
+            <a href="{% url 'cadastrar_alunos' %}">Cadastrar aluno</a>
+        </section>
+
+        <section>
+            <h2>Professores</h2>
+            <a href="{% url 'listar_professores' %}">Ver professores</a>
+            <a href="{% url 'cadastrar_professor' %}">Cadastrar professor</a>
+        </section>
+
+        <section>
+            <h2>Livros</h2>
+            <a href="{% url 'listar_livros' %}">Ver livros</a>
+            <a href="{% url 'cadastrar_livro' %}">Cadastrar livro</a>
+        </section>
+    </main>
+</body>
+</html>

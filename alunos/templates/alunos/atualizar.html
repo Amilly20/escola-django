@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Atualizar Aluno</title>
+</head>
+<body>
+    {% include 'alunos/navegacao.html' %}
+    <h1>Atualizar Aluno</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <p><label>Nome:</label><input type="text" name="nome" value="{{ aluno.nome }}" required></p>
+        <p><label>Idade:</label><input type="number" name="idade" value="{{ aluno.idade }}" required></p>
+        <p><label>Email:</label><input type="email" name="email" value="{{ aluno.email }}" required></p>
+        <p><label>Telefone:</label><input type="text" name="telefone" value="{{ aluno.telefone }}" required></p>
+        <p><label>Endereço:</label><input type="text" name="endereco" value="{{ aluno.endereco }}" required></p>
+        <p><label>Matrícula:</label><input type="text" name="matricula" value="{{ aluno.matricula }}" required></p>
+        <p><label>CPF:</label><input type="text" name="cpf" value="{{ aluno.cpf }}" required></p>
+        <p><label>CNH:</label><input type="text" name="cnh" value="{{ aluno.cnh }}"></p>
+        <p><label>RG:</label><input type="text" name="rg" value="{{ aluno.rg }}"></p>
+        <button type="submit">Salvar alterações</button>
+    </form>
+    <a href="{% url 'pesquisar_alunos' %}">Voltar</a>
+</body>
+</html>

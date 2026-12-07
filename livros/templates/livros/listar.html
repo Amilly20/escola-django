@@ -1,23 +1,27 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-<head><meta charset="UTF-8"><title>Lista de Livros</title></head>
+<head>
+    <meta charset="UTF-8">
+    <title>Livros</title>
+</head>
 <body>
     {% include 'alunos/navegacao.html' %}
-    <h1>Lista de Livros</h1>
-    <ul>
+    <main>
+        <h1>Livros</h1>
+        <p><a href="{% url 'cadastrar_livro' %}">Cadastrar livro</a></p>
         {% for livro in livros %}
-        <li>
-            Título: {{ livro.titulo }} <br>
-            Autor: {{ livro.autor }} <br>
-            Editora: {{ livro.editora }} <br>
-            Ano: {{ livro.ano_publicacao }} <br>
-            ISBN: {{ livro.isbn }}
-        </li>
-        <hr>
+            <article>
+                <h2>{{ livro.titulo }}</h2>
+                <p>Autor: {{ livro.autor }}</p>
+                <p>Editora: {{ livro.editora }}</p>
+                <p>Ano de publicação: {{ livro.ano_publicacao }}</p>
+                <p>ISBN: {{ livro.isbn }}</p>
+                <a href="{% url 'atualizar_livro' livro.id %}">Editar</a>
+                <a href="{% url 'excluir_livro' livro.id %}">Excluir</a>
+            </article>
         {% empty %}
-        <li>Nenhum livro cadastrado.</li>
+            <p>Nenhum livro cadastrado.</p>
         {% endfor %}
-    </ul>
-    <a href="{% url 'cadastrar_livro' %}">Cadastrar novo livro</a>
+    </main>
 </body>
 </html>
