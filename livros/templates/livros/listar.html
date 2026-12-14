@@ -1,27 +1,42 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Livros</title>
-</head>
-<body>
-    {% include 'alunos/navegacao.html' %}
-    <main>
-        <h1>Livros</h1>
-        <p><a href="{% url 'cadastrar_livro' %}">Cadastrar livro</a></p>
-        {% for livro in livros %}
-            <article>
-                <h2>{{ livro.titulo }}</h2>
-                <p>Autor: {{ livro.autor }}</p>
-                <p>Editora: {{ livro.editora }}</p>
-                <p>Ano de publicação: {{ livro.ano_publicacao }}</p>
-                <p>ISBN: {{ livro.isbn }}</p>
-                <a href="{% url 'atualizar_livro' livro.id %}">Editar</a>
-                <a href="{% url 'excluir_livro' livro.id %}">Excluir</a>
-            </article>
-        {% empty %}
-            <p>Nenhum livro cadastrado.</p>
-        {% endfor %}
-    </main>
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+    <h1 class="titulo-pagina m-0">Acervo de Livros</h1>
+    <a href="{% url 'cadastrar_livro' %}" class="btn btn-success btn-sm">+ Novo Livro</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle mb-0">
+        <thead class="table-light">
+            <tr>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>Editora</th>
+                <th>Ano</th>
+                <th>ISBN</th>
+                <th style="width: 145px;">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for livro in livros %}
+            <tr>
+                <td><strong>{{ livro.titulo }}</strong></td>
+                <td>{{ livro.autor }}</td>
+                <td>{{ livro.editora }}</td>
+                <td>{{ livro.ano_publicacao }}</td>
+                <td>{{ livro.isbn }}</td>
+                <td>
+                    <a href="{% url 'atualizar_livro' livro.id %}" class="btn btn-outline-primary btn-sm">Editar</a>
+                    <a href="{% url 'excluir_livro' livro.id %}" class="btn btn-outline-danger btn-sm">Excluir</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center text-muted py-3">Nenhum livro no acervo.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

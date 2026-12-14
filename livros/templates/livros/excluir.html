@@ -1,19 +1,15 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Excluir livro</title>
-</head>
-<body>
-    {% include 'alunos/navegacao.html' %}
-    <main>
-        <h1>Excluir livro</h1>
-        <p>Tem certeza de que deseja excluir "{{ livro.titulo }}"?</p>
-        <form method="post">
-            {% csrf_token %}
-            <button type="submit">Confirmar exclusão</button>
-        </form>
-        <p><a href="{% url 'listar_livros' %}">Cancelar</a></p>
-    </main>
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-3 pb-2 border-bottom">
+    <h1 class="titulo-pagina text-danger m-0">Excluir Livro</h1>
+</div>
+
+<p class="mb-4">Tem certeza que deseja remover o livro <strong>{{ livro.titulo }}</strong> ({{ livro.autor }}) do acervo?</p>
+
+<form method="POST" class="d-flex gap-2">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Sim, excluir</button>
+    <a href="/livros/listar/" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

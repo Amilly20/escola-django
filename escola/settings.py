@@ -58,7 +58,7 @@ ROOT_URLCONF = 'escola.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],  # <-- Deixe essa linha exatamente assim
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [

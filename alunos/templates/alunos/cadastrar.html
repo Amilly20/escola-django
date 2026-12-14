@@ -1,32 +1,57 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Cadastrar Alunos</title>
-    </head>
-    <body>
-        {% include 'alunos/navegacao.html' %}
-        <h1>Cadastrar Alunos</h1>
-        {% if aluno %}
-            <div style="background: #d4edda; color: #155724; padding: 10px; border-radius: 5px; margin-bottom: 15px;">
-                <strong>Aluno cadastrado com sucesso!</strong><br>
-                Nome: {{ aluno.nome }} | Matrícula: {{ aluno.matricula }} | CPF: {{ aluno.cpf }} | CNH: {{ aluno.cnh }} | RG: {{ aluno.rg }}
-            </div>
-        {% endif %}
-        <form method="POST">
-        {% csrf_token %}
-        <input type="text" name="nome" placeholder="Nome do aluno" required><br><br>
-        <input type="number" name="idade" placeholder="Idade do aluno" required><br><br>
-        <input type="email" name="email" placeholder="Email do aluno" required><br><br>
-        <input type="text" name="telefone" placeholder="Telefone do aluno" required><br><br>
-        <input type="text" name="endereco" placeholder="Endereço do aluno" required><br><br>
-        <input type="text" name="matricula" placeholder="Matrícula do aluno" required><br><br>
-        <input type="text" name="cpf" placeholder="CPF do aluno" required><br><br>
-        <input type="text" name="cnh" placeholder="CNH do aluno"><br><br>
-        <input type="text" name="rg" placeholder="RG do aluno"><br><br>
-        <button type="submit">Cadastrar</button>
-        </form>
-    <br>
-    <a href="{% url 'listar_alunos'%}">Ver lista de Alunos</a>
-    </body>
-    </html>
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-3 pb-2 border-bottom">
+    <h1 class="titulo-pagina m-0">Cadastro de Aluno</h1>
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Nome completo</label>
+            <input type="text" name="nome" class="form-control" required>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Matrícula</label>
+            <input type="text" name="matricula" class="form-control" required>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Idade</label>
+            <input type="number" name="idade" class="form-control" required>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">CPF</label>
+            <input type="text" name="cpf" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">RG</label>
+            <input type="text" name="rg" class="form-control">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">CNH (opcional)</label>
+            <input type="text" name="cnh" class="form-control">
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">E-mail</label>
+            <input type="email" name="email" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Telefone</label>
+            <input type="text" name="telefone" class="form-control" required>
+        </div>
+
+        <div class="col-12">
+            <label class="form-label">Endereço</label>
+            <input type="text" name="endereco" class="form-control" required>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-success">Salvar Dados</button>
+        <a href="{% url 'listar_alunos' %}" class="btn btn-secondary">Voltar</a>
+    </div>
+</form>
+{% endblock %}

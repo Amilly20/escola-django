@@ -1,19 +1,45 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-    <head>
-        <meta charset="UTF-8">
-        <title>Lista de Alunos</title>
-        </head>
-        <body>
-            {% include 'alunos/navegacao.html' %}
-            <h1>Lista de Alunos</h1>
-            <a href="{% url 'cadastrar_alunos'%}">+ Novo Aluno</a>
-            <ul>
-                {% for aluno in alunos %}
-                     <li>{{ aluno.nome }} - Matrícula: {{ aluno.matricula }} - CPF: {{ aluno.cpf }} - CNH: {{ aluno.cnh }} - RG: {{ aluno.rg }} - Idade: {{ aluno.idade }}</li>
-                {% empty %}
-                    <li>Nenhum aluno cadastrado.</li>
-                {% endfor %}
-            </ul>
-        </body>
-</html>
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+    <h1 class="titulo-pagina m-0">Alunos</h1>
+    <div class="d-flex gap-2">
+        <a href="{% url 'pesquisar_alunos' %}" class="btn btn-outline-secondary btn-sm">Pesquisar</a>
+        <a href="{% url 'cadastrar_alunos' %}" class="btn btn-success btn-sm">+ Novo Aluno</a>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle mb-0">
+        <thead class="table-light">
+            <tr>
+                <th>Matrícula</th>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>Telefone</th>
+                <th>E-mail</th>
+                <th style="width: 145px;">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for aluno in alunos %}
+            <tr>
+                <td><strong>{{ aluno.matricula }}</strong></td>
+                <td>{{ aluno.nome }}</td>
+                <td>{{ aluno.cpf }}</td>
+                <td>{{ aluno.telefone }}</td>
+                <td>{{ aluno.email }}</td>
+                <td>
+                    <a href="{% url 'atualizar_alunos' aluno.id %}" class="btn btn-outline-primary btn-sm">Editar</a>
+                    <a href="{% url 'excluir_alunos' aluno.id %}" class="btn btn-outline-danger btn-sm">Excluir</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center text-muted py-3">Nenhum aluno cadastrado até o momento.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

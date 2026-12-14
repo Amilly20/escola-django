@@ -1,32 +1,32 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Início</title>
-</head>
-<body>
-    {% include 'alunos/navegacao.html' %}
-    <main>
-        <h1>Escola</h1>
-        <p>Escolha uma área para continuar.</p>
+{% extends 'base.html' %}
 
-        <section>
-            <h2>Alunos</h2>
-            <a href="{% url 'listar_alunos' %}">Ver alunos</a>
-            <a href="{% url 'cadastrar_alunos' %}">Cadastrar aluno</a>
-        </section>
+{% block content %}
+<div class="mb-4 pb-2 border-bottom">
+    <h1 class="titulo-pagina m-0">Painel da Secretaria</h1>
+    <p class="text-muted small m-0 mt-1">Selecione um módulo para gerenciar os cadastros.</p>
+</div>
 
-        <section>
-            <h2>Professores</h2>
-            <a href="{% url 'listar_professores' %}">Ver professores</a>
-            <a href="{% url 'cadastrar_professor' %}">Cadastrar professor</a>
-        </section>
-
-        <section>
-            <h2>Livros</h2>
-            <a href="{% url 'listar_livros' %}">Ver livros</a>
-            <a href="{% url 'cadastrar_livro' %}">Cadastrar livro</a>
-        </section>
-    </main>
-</body>
-</html>
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="border rounded p-3 bg-light">
+            <h5 class="fw-bold mb-1">Alunos</h5>
+            <p class="text-muted small mb-3">Matrículas, dados pessoais e consultas.</p>
+            <a href="{% url 'listar_alunos' %}" class="btn btn-success btn-sm">Acessar Alunos</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="border rounded p-3 bg-light">
+            <h5 class="fw-bold mb-1">Professores</h5>
+            <p class="text-muted small mb-3">Corpo docente e disciplinas.</p>
+            <a href="/professor/listar/" class="btn btn-success btn-sm">Acessar Professores</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="border rounded p-3 bg-light">
+            <h5 class="fw-bold mb-1">Livros</h5>
+            <p class="text-muted small mb-3">Controle do acervo da biblioteca.</p>
+            <a href="/livros/listar/" class="btn btn-success btn-sm">Acessar Livros</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

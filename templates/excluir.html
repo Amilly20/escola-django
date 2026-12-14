@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-3 pb-2 border-bottom">
+    <h1 class="titulo-pagina text-danger m-0">Excluir Professor</h1>
+</div>
+
+<p class="mb-4">Tem certeza que deseja excluir o cadastro de <strong>{{ professor.nome }}</strong> (Disciplina: {{ professor.disciplina }})?</p>
+
+<form method="POST" class="d-flex gap-2">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Sim, excluir</button>
+    <a href="/professor/listar/" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

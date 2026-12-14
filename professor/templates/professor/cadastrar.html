@@ -1,23 +1,34 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head><meta charset="UTF-8"><title>Cadastro de Professores</title></head>
-<body>
-    {% include 'alunos/navegacao.html' %}
-    <h1>Cadastro de Professores</h1>
-    {% if professor %}
-        <div style="background: #d4edda; color: #155724; padding: 10px; border-radius: 5px; margin-bottom: 15px;">
-            <strong>Professor cadastrado com sucesso!</strong><br>
-            Nome: {{ professor.nome }} | Disciplina: {{ professor.disciplina }}
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-3 pb-2 border-bottom">
+    <h1 class="titulo-pagina m-0">Cadastrar Professor</h1>
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Nome completo</label>
+            <input type="text" name="nome" class="form-control" required>
         </div>
-    {% endif %}
-    <form method="POST">
-        {% csrf_token %}
-        <p><input type="text" name="nome" placeholder="Nome" required></p>
-        <p><input type="text" name="disciplina" placeholder="Disciplina" required></p>
-        <p><input type="email" name="email" placeholder="Email" required></p>
-        <p><input type="text" name="telefone" placeholder="Telefone" required></p>
-        <button type="submit">Cadastrar</button>
-    </form>
-    <a href="{% url 'listar_professores' %}">Listar professores</a>
-</body>
-</html>
+        <div class="col-md-6">
+            <label class="form-label">Disciplina</label>
+            <input type="text" name="disciplina" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">E-mail</label>
+            <input type="email" name="email" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Telefone</label>
+            <input type="text" name="telefone" class="form-control" required>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-success">Salvar</button>
+        <a href="/professor/listar/" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+{% endblock %}
