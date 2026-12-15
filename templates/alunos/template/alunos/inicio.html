@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-4 pb-2 border-bottom">
+    <h1 class="titulo-pagina m-0">Painel da Secretaria</h1>
+    <p class="text-muted small m-0 mt-1">Selecione um módulo abaixo para gerenciar os cadastros.</p>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="border rounded p-3 bg-light">
+            <h5 class="fw-bold mb-1">Alunos</h5>
+            <p class="text-muted small mb-3">Matrículas, dados pessoais e consultas.</p>
+            <a href="{% url 'listar_alunos' %}" class="btn btn-success btn-sm">Acessar Alunos</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="border rounded p-3 bg-light">
+            <h5 class="fw-bold mb-1">Professores</h5>
+            <p class="text-muted small mb-3">Corpo docente e disciplinas.</p>
+            <a href="/professor/listar/" class="btn btn-success btn-sm">Acessar Professores</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="border rounded p-3 bg-light">
+            <h5 class="fw-bold mb-1">Disciplinas</h5>
+            <p class="text-muted small mb-3">Grade curricular e professores responsáveis.</p>
+            <a href="{% url 'listar_disciplinas' %}" class="btn btn-success btn-sm">Acessar Disciplinas</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="border rounded p-3 bg-light">
+            <h5 class="fw-bold mb-1">Matrículas</h5>
+            <p class="text-muted small mb-3">Vínculo de alunos nas disciplinas.</p>
+            <a href="{% url 'listar_matriculas' %}" class="btn btn-success btn-sm">Acessar Matrículas</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="border rounded p-3 bg-light">
+            <h5 class="fw-bold mb-1">Livros</h5>
+            <p class="text-muted small mb-3">Controle do acervo da biblioteca.</p>
+            <a href="/livros/listar/" class="btn btn-success btn-sm">Acessar Livros</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -6,6 +6,18 @@
     <a href="{% url 'cadastrar_professor' %}" class="btn btn-success btn-sm">+ Novo Professor</a>
 </div>
 
+<form method="GET" class="row g-2 mb-3">
+    <div class="col-md-9">
+        <input type="text" name="q" class="form-control" placeholder="Pesquisar por nome ou disciplina..." value="{{ busca|default:'' }}">
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary w-100">Pesquisar</button>
+        {% if busca %}
+        <a href="/professor/listar/" class="btn btn-outline-secondary">Limpar</a>
+        {% endif %}
+    </div>
+</form>
+
 <div class="table-responsive">
     <table class="table table-bordered table-hover align-middle mb-0">
         <thead class="table-light">
@@ -31,7 +43,7 @@
             </tr>
             {% empty %}
             <tr>
-                <td colspan="5" class="text-center text-muted py-3">Nenhum professor cadastrado.</td>
+                <td colspan="5" class="text-center text-muted py-3">Nenhum professor encontrado.</td>
             </tr>
             {% endfor %}
         </tbody>

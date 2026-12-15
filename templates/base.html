@@ -46,15 +46,11 @@
             </button>
             <div class="collapse navbar-collapse" id="menuNav">
                 <ul class="navbar-nav ms-auto gap-2">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'listar_alunos' %}">Alunos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/professor/listar/">Professores</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/livros/listar/">Livros</a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'listar_alunos' %}">Alunos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/professor/listar/">Professores</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'listar_disciplinas' %}">Disciplinas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'listar_matriculas' %}">Matrículas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/livros/listar/">Livros</a></li>
                 </ul>
             </div>
         </div>

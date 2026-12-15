@@ -6,4 +6,6 @@ urlpatterns = [
     path('', include('alunos.urls')),
     path('professor/', include('professor.urls')),
     path('livros/', include('livros.urls')),
+    path('disciplinas/', include('disciplinas.urls')),
+    path('matriculas/', include('matriculas.urls')),
 ]

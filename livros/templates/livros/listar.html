@@ -3,8 +3,20 @@
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
     <h1 class="titulo-pagina m-0">Acervo de Livros</h1>
-    <a href="{% url 'cadastrar_livro' %}" class="btn btn-success btn-sm">+ Novo Livro</a>
+    <a href="/livros/cadastrar/" class="btn btn-success btn-sm">+ Novo Livro</a>
 </div>
+
+<form method="GET" class="row g-2 mb-3">
+    <div class="col-md-9">
+        <input type="text" name="q" class="form-control" placeholder="Pesquisar por título ou autor..." value="{{ busca|default:'' }}">
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary w-100">Pesquisar</button>
+        {% if busca %}
+        <a href="/livros/listar/" class="btn btn-outline-secondary">Limpar</a>
+        {% endif %}
+    </div>
+</form>
 
 <div class="table-responsive">
     <table class="table table-bordered table-hover align-middle mb-0">
@@ -27,13 +39,13 @@
                 <td>{{ livro.ano_publicacao }}</td>
                 <td>{{ livro.isbn }}</td>
                 <td>
-                    <a href="{% url 'atualizar_livro' livro.id %}" class="btn btn-outline-primary btn-sm">Editar</a>
-                    <a href="{% url 'excluir_livro' livro.id %}" class="btn btn-outline-danger btn-sm">Excluir</a>
+                    <a href="/livros/atualizar/{{ livro.id }}/" class="btn btn-outline-primary btn-sm">Editar</a>
+                    <a href="/livros/excluir/{{ livro.id }}/" class="btn btn-outline-danger btn-sm">Excluir</a>
                 </td>
             </tr>
             {% empty %}
             <tr>
-                <td colspan="6" class="text-center text-muted py-3">Nenhum livro no acervo.</td>
+                <td colspan="6" class="text-center text-muted py-3">Nenhum livro encontrado.</td>
             </tr>
             {% endfor %}
         </tbody>

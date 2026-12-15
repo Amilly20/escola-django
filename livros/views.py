@@ -12,11 +12,16 @@ def cadastrar(request):
         return redirect('listar_livros')
     return render(request, 'livros/cadastrar.html', {'form': form})
 
-
 def listar(request):
-    livros = Livro.objects.all().order_by('titulo')
-    return render(request, 'livros/listar.html', {'livros': livros})
-
+    busca = request.GET.get('q', '').strip()
+    if busca:
+        livros = Livro.objects.filter(titulo__icontains=busca) | Livro.objects.filter(autor__icontains=busca)
+    else:
+        livros = Livro.objects.all()
+    return render(request, 'livros/listar.html', {
+        'livros': livros,
+        'busca': busca
+    })
 
 def atualizar(request, id):
     livro = get_object_or_404(Livro, id=id)

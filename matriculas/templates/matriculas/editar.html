@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-3 pb-2 border-bottom">
+    <h1 class="titulo-pagina m-0">Editar Matrícula</h1>
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Aluno</label>
+            <select name="aluno" class="form-select" required>
+                {% for a in alunos %}
+                <option value="{{ a.id }}" {% if a.id == matricula.aluno.id %}selected{% endif %}>
+                    {{ a.nome }} ({{ a.matricula }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Disciplina</label>
+            <select name="disciplina" class="form-select" required>
+                {% for d in disciplinas %}
+                <option value="{{ d.id }}" {% if d.id == matricula.disciplina.id %}selected{% endif %}>
+                    {{ d.nome }} - Prof. {{ d.professor.nome }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Status</label>
+            <select name="status" class="form-select">
+                <option value="Ativa" {% if matricula.status == 'Ativa' %}selected{% endif %}>Ativa</option>
+                <option value="Trancada" {% if matricula.status == 'Trancada' %}selected{% endif %}>Trancada</option>
+                <option value="Concluída" {% if matricula.status == 'Concluída' %}selected{% endif %}>Concluída</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-success">Salvar Alterações</button>
+        <a href="{% url 'listar_matriculas' %}" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

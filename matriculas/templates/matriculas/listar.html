@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+    <h1 class="titulo-pagina m-0">Matrículas</h1>
+    <a href="{% url 'cadastrar_matriculas' %}" class="btn btn-success btn-sm">+ Nova Matrícula</a>
+</div>
+
+<form method="GET" class="row g-2 mb-3">
+    <div class="col-md-9">
+        <input type="text" name="q" class="form-control" placeholder="Pesquisar por aluno ou disciplina..." value="{{ busca|default:'' }}">
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary w-100">Pesquisar</button>
+        {% if busca %}
+        <a href="{% url 'listar_matriculas' %}" class="btn btn-outline-secondary">Limpar</a>
+        {% endif %}
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle mb-0">
+        <thead class="table-light">
+            <tr>
+                <th>Aluno</th>
+                <th>Disciplina</th>
+                <th>Data</th>
+                <th>Status</th>
+                <th style="width: 150px;">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in matriculas %}
+            <tr>
+                <td><strong>{{ m.aluno.nome }}</strong></td>
+                <td>{{ m.disciplina.nome }}</td>
+                <td>{{ m.data_matricula|date:"d/m/Y" }}</td>
+                <td>{{ m.status }}</td>
+                <td>
+                    <a href="{% url 'editar_matriculas' m.id %}" class="btn btn-outline-primary btn-sm">Editar</a>
+                    <a href="{% url 'excluir_matriculas' m.id %}" class="btn btn-outline-danger btn-sm">Excluir</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center text-muted py-3">Nenhuma matrícula registrada.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

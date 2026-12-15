@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-3 pb-2 border-bottom">
+    <h1 class="titulo-pagina m-0">Nova Matrícula</h1>
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Aluno</label>
+            <select name="aluno" class="form-select" required>
+                <option value="">Selecione um aluno...</option>
+                {% for a in alunos %}
+                <option value="{{ a.id }}">{{ a.nome }} ({{ a.matricula }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Disciplina</label>
+            <select name="disciplina" class="form-select" required>
+                <option value="">Selecione uma disciplina...</option>
+                {% for d in disciplinas %}
+                <option value="{{ d.id }}">{{ d.nome }} - Prof. {{ d.professor.nome }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Status</label>
+            <select name="status" class="form-select">
+                <option value="Ativa">Ativa</option>
+                <option value="Trancada">Trancada</option>
+                <option value="Concluída">Concluída</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-success">Salvar Matrícula</button>
+        <a href="{% url 'listar_matriculas' %}" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

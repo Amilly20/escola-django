@@ -29,9 +29,14 @@ def cadastrar(request):
 
 
 def listar(request):
-    professores = Professor.objects.all()
+    busca = request.GET.get('q', '').strip()
+    if busca:
+        professores = Professor.objects.filter(nome__icontains=busca) | Professor.objects.filter(disciplina__icontains=busca)
+    else:
+        professores = Professor.objects.all()
     return render(request, 'professor/listar.html', {
-        'professores': professores
+        'professores': professores,
+        'busca': busca
     })
 
 
